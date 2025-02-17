@@ -9,7 +9,6 @@ public class AccountDatabase {
     private int size;
     private Archive archive;
 
-
     /**
      *
      */
