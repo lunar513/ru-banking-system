@@ -74,11 +74,22 @@ public class Profile implements Comparable <Profile> {
     /**
      * Compares this profile with another profile based on last name
      * @param other The profile to compare with
-     * @return A negative number ,0, or a positive number
+     * @return A -1,0, or  1
      */
     @Override
     public int compareTo (Profile other){
-        return this.lname.compareToIgnoreCase(other.lname);
+        int lastNameComparison = this.lname.compareToIgnoreCase(other.lname);
+        if (lastNameComparison != 0) {
+            return lastNameComparison;
+        }
+
+        int firstNameComparison = this.fname.compareToIgnoreCase(other.fname);
+        if (firstNameComparison != 0) {
+            return firstNameComparison;
+        }
+
+        return this.dob.compareTo(other.dob);
+        //return this.lname.compareToIgnoreCase(other.lname);
     }
 
     /**
@@ -106,6 +117,24 @@ public class Profile implements Comparable <Profile> {
         }
         return false;
     }
+
+
+
+    public static void main(String[] args) {
+
+//        testProfile("John", "Doe",  new Date(11/12/2012));
+//        testProfile("John", "Doe",  new Date(14/11/2000));
+//        testProfile("Debbie", "Ryan",  new Date(20/10/2001));
+//        testProfile("Sheryl", "Zmith",  new Date(25/9/2003));
+//        testProfile("Kathy", "Robin",  new Date(20/8/2007));
+
+        Profile john = new Profile("John", "Doe", new Date("11/12/2003"));
+        Profile debbie = new Profile("John", "Doe", new Date("11/11/2002"));
+        System.out.println(john.compareTo(debbie));
+
+    }
+
+    
 
 }//end class
 
