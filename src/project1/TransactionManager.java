@@ -209,6 +209,7 @@ public class TransactionManager {
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
         Account[] arr = database.getAccounts();
         int size = database.getSize();
+        String temp = tokens[1] + " " + tokens[2];
 
         if (commandIsNumber) { // C 12345789
 
@@ -234,17 +235,18 @@ public class TransactionManager {
                 for(int i = 0; i < size - 1; i++){
                     if (arr[i].getHolder().getfname().equals(tokens[1]) && arr[i].getHolder().getlname().equals(tokens[2]) && arr[i].getHolder().getDate().equals(date)){
                         Account account = arr[i];
+                        name = arr[i].getHolder().toString();
                         database.remove(account);
                         size--;
                         deleted = true;
-                        name = arr[i].getHolder().toString();
+
                     }
                 }
             }
             if (deleted == true){
                 System.out.println("All accounts for " + name + " are closed and moved to archive; balance set to 0.");
             }else{
-                System.out.println(name + " does not have any accounts in the database.");
+                System.out.println(temp + " does not have any accounts in the database.");
             }
         }
 
