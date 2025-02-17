@@ -2,7 +2,9 @@ package project1;
 import java.util.Scanner;
 
 /**
- *
+ * Manages transactions for a banking system, allowing users to open, close,
+ * deposit, withdraw, and display accounts using command-line input.
+ * Handles various operations on an AccountDatabase.
  * @author Christian Espinal, Joelany Morales
  */
 public class TransactionManager {
@@ -10,10 +12,15 @@ public class TransactionManager {
     Scanner input = new Scanner (System.in);
     AccountDatabase database = new AccountDatabase();
 
+    /**
+     * entry point of the program
+     * @param args
+     */
     public static void main(String[] args) { }
 
     /**
-     *
+     * Runs the transaction manager, continuously processing user commands
+     * until the user enters 'Q' to quit
      */
     public void run() {
         System.out.println("TransactionManager is running.");
@@ -32,7 +39,9 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Processes a given command based on user input and executes the corresponding operation
+     * @param command The command entered by the user
+     * @param tokens
      */
     public void processCommand(String command, String [] tokens){
         switch (command){
@@ -72,7 +81,8 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Helper method to open an account based on user input
+     * @param tokens
      */
     public void openCommandHelper(String [] tokens) {
         Account acc = new Account();
@@ -87,7 +97,9 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Checks if a given branch code corresponds to a valid branch location
+     * @param branchCode The branch code as a string
+     * @return The branch location name or "invalid"
      */
     public String checkBranch(String branchCode) {
         switch (branchCode) {
@@ -107,7 +119,8 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Processes a withdrawal transaction for an account
+     * @param tokens
      */
     public void withdraw(String[] tokens) {
         Account[] arr = database.getAccounts();
@@ -166,7 +179,8 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Processes a deposit transaction for an account
+     * @param tokens
      */
     public void deposit(String[] tokens) {
 
@@ -201,7 +215,8 @@ public class TransactionManager {
     }
 
     /**
-     *
+     * Closes an account or all accounts associated with a user
+     * @param tokens
      */
     public void remove(String[] tokens) { 
 
