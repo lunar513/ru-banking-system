@@ -102,7 +102,7 @@ public class TransactionManager {
      * @return The branch location name or "invalid".
      */
     public String checkBranch(String branchCode) {
-        switch (branchCode) {
+        switch (branchCode){
             case "100":
                 return "EDISON";
             case "200":
@@ -216,6 +216,7 @@ public class TransactionManager {
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
         Account[] arr = database.getAccounts();
         int size = database.getSize();
+
         if (commandIsNumber) { // C 12345789
             String stringNumber = tokens[1];
             String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());

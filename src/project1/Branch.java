@@ -31,7 +31,7 @@ public enum Branch {
 
     /**
      * Gets the zip code of the branch.
-     * @return The zip code as a String. 
+     * @return The zip code as a String.
      */
     public String getZip(){
         return zip;

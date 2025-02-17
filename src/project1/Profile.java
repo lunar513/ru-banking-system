@@ -128,8 +128,8 @@ public class Profile implements Comparable <Profile> {
     public static void main(String[] args) {
         Profile debbie = new Profile("Debbie", "Ryan", new Date("11/11/2002"));
         Profile john = new Profile("John", "Doe", new Date("11/12/2003"));
-        Profile sheryl = new Profile("Sheryl", "Doe", new Date("10/16/2003"));
-        Profile kathy = new Profile("Sheryl", "Zmith", new Date("9/12/2003"));
+        Profile sheryl = new Profile("Sheryl", "Johnson", new Date("10/16/2003"));
+        Profile kathy = new Profile("Kathy", "Zmith", new Date("9/12/2003"));
         Profile matthew = new Profile("Matthew", "Parker", new Date("12/23/2002"));
         Profile ashley = new Profile("Ashley", "Arlington", new Date("10/05/2003"));
         Profile gojo = new Profile("Gojo", "Saturo", new Date("12/19/1989"));
