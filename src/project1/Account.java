@@ -17,7 +17,7 @@ public class Account implements Comparable<Account> {
     public Account () {}
 
     /** 
-     * Constructs an project1.Account with a type, branch, holder, and balance.
+     * Constructs ann Account with a type, branch, holder, and balance.
      * Initializes the account number based on the branch and type.
      * @param type The type of account.
      * @param branch The branch where the account is held.
@@ -33,7 +33,7 @@ public class Account implements Comparable<Account> {
     }
 
     /**
-     * Constructs an project1.Account with a branch
+     * Constructs an Account with a branch
      * @param branch The branch where the account is held.
      */
     public Account(Branch branch) { this.branch = branch; }
@@ -121,7 +121,7 @@ public class Account implements Comparable<Account> {
      * Sets all of the details of an account, including type, branch, holder, and initial deposit.
      * @param commandArr An array of strings containing account details.
      */
-    public String openAccount(String[] commandArr) {
+    public String openAccount(String[] commandArr, AccountDatabase database) {
     
         String accountType = commandArr[1].toUpperCase();
         if (!accountType.equals("CHECKING") && !accountType.equals("SAVINGS") && !accountType.equals("MONEYMARKET")) {
@@ -160,9 +160,23 @@ public class Account implements Comparable<Account> {
         this.holder = holder;
 
         String tempDeposit = commandArr[6];
+        try{
+            double deposit = Double.parseDouble(tempDeposit);
+        } catch (NumberFormatException e) {
+            return "For input string: " + tempDeposit + " - not a valid amount.";
+        }
+
+        // check if profile exists
+        if (database.profileAndTypeExists(holder, type) == true) {
+            // John Doe already has a checking account.
+            return fname + " " + lname + " already has a checking account.";
+        }
+
+//        String tempDeposit = commandArr[6];
         if (!checkDeposit(tempDeposit).equals("valid deposit")) {
             return checkDeposit(tempDeposit);
         }
+
         double deposit = Double.parseDouble(tempDeposit);
         this.balance = deposit;
     
