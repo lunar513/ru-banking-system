@@ -32,7 +32,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      *
      * @return A 4-digit string representing the account number.
      */
-    public String generateNumber(){
+    public String generateNumber() {
         Random RANDOM = new Random();
         int serialNumber = RANDOM.nextInt(SEED + 1);
         return String.format("%04d", serialNumber);
@@ -43,6 +43,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      * @return The branch of the account.
      */
     public Branch getBranch() {
+
         return branch;
     }
 
@@ -51,6 +52,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      * @return The account type.
      */
     public AccountType getType() {
+
         return type;
     }
 
@@ -59,6 +61,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      * @param type The new account type.
      */
     public void setType(AccountType type){
+
         this.type = type;
     }
 
@@ -67,6 +70,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      * @return A string representing the 4-digit serial number.
      */
     public String get4Number(){
+
         return number;
     }
 
@@ -77,6 +81,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      */
     @Override
     public int compareTo (AccountNumber other){
+
         return this.toString().compareTo(other.toString());
     }
 
@@ -86,6 +91,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      */
     @Override
     public String toString() {
+
         return branch.getBranchCode() + type.getCode() + number;
     }
 

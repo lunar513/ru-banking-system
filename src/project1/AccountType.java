@@ -18,6 +18,7 @@ public enum AccountType {
     * @param code The unique code representing the account type.
     */
     AccountType (String code){
+
         this.code=code;
     }
     
@@ -26,6 +27,7 @@ public enum AccountType {
      * @return The account type code as a String.
      */
     public String getCode(){
+
         return code;
     }
 
@@ -34,6 +36,7 @@ public enum AccountType {
      * @param code The new code for the account type.  
      */
     public void setCode(String code){
+
         this.code = code;
     }
 }

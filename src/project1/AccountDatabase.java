@@ -2,7 +2,7 @@ package project1;
 
 /**
  * Represents a bank account database.
- *
+ * @author Christian Espinal, Joelany Morales
  */
 public class AccountDatabase {
     private Account[] accounts;
@@ -23,7 +23,7 @@ public class AccountDatabase {
      * @param account The account to find.
      * @return The index of the account if found.
      */
-    private int find(Account account){
+    private int find(Account account) {
         for (int i = 0; i < size; i++) {
             if (accounts[i].equals(account)) {
                 return i;
@@ -35,7 +35,7 @@ public class AccountDatabase {
     /**
      * Doubles the capacity of the account array when full.
      */
-    private void grow(){
+    private void grow() {
         int newSize = accounts.length * 2;  // Double the size
         Account[] newAccounts = new Account[newSize];  // Create a new array
         // Copy existing elements to the new array
@@ -45,12 +45,12 @@ public class AccountDatabase {
         accounts = newAccounts;
     }
 
-
     /**
      * Gets the number of accounts currently in the database.
      * @return Size of the database.
      */
-    public int getSize(){
+    public int getSize() {
+
         return size;
     }
 
@@ -58,15 +58,18 @@ public class AccountDatabase {
      * Retrieves the list of accounts in the database.
      * @return Array of accounts.
      */
-    public Account[] getAccounts(){
+    public Account[] getAccounts() {
+
         return accounts;
     }
+
     /**
      *Checks if the database contains a given account.
      * @param account The account to check.
      * @return True if the account exists.
      */
-    public boolean contains(Account account){
+    public boolean contains(Account account) {
+
         return find(account) != Constants.NOT_FOUND;
     }
 
@@ -76,7 +79,7 @@ public class AccountDatabase {
      * @param type The account type to search for.
      * @return True if an account with the given profile and type exists.
      */
-    public boolean profileAndTypeExists (Profile profile, AccountType type){
+    public boolean profileAndTypeExists (Profile profile, AccountType type) {
 
         for (int i = 0; i < size; i++) {
             if (accounts[i].getHolder().equals(profile) && accounts[i].getType() == type) {
@@ -90,7 +93,7 @@ public class AccountDatabase {
      * Adds an account to the database.
      * @param account The account to be added.
      */
-    public void add(Account account){
+    public void add(Account account) {
         if (size == accounts.length) {
             grow(); // double the array size if full
         }
