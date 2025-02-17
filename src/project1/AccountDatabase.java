@@ -35,7 +35,6 @@ public class AccountDatabase {
 
     /**
      * Gets the number of accounts currently in the database
-     *
      * @return Size of the database
      */
     public int getSize(){
@@ -44,7 +43,6 @@ public class AccountDatabase {
 
     /**
      * Retrieves the list of accounts in the database
-     *
      * @return Array of accounts
      */
     public Account[] getAccounts(){
@@ -66,18 +64,15 @@ public class AccountDatabase {
 
     /**
      *Checks if the database contains a given account
-     *
      * @param account The account to check
      * @return True if the account exists
-     *
      */
     public boolean contains(Account account){
         return find(account) != Constants.NOT_FOUND;
     }
 
     /**
-     * Checks if an account with the specified profile and account type exists.
-     *
+     * Checks if an account with the specified profile and account type exists
      * @param profile The profile to search for
      * @param type The account type to search for
      * @return True if an account with the given profile and type exists
@@ -94,9 +89,7 @@ public class AccountDatabase {
 
     /**
      * Adds an account to the database
-     *
      * @param account The account to be added
-     *
      */
     public void add(Account account){ // adds account to database
         if (size == accounts.length) {
@@ -106,8 +99,7 @@ public class AccountDatabase {
     }
 
     /**
-     * Withdraws a specified amount from an account with the given account number
-     *
+     * Withdraws a specific amount from an account with the given account number
      * @param number The account number
      * @param amount The amount to withdraw
      * @return True if the withdrawal is successful
@@ -126,10 +118,8 @@ public class AccountDatabase {
 
     /**
      * Deposits a specified amount into an account with the given account number
-     *
      * @param number The account number
      * @param amount The amount to deposit
-     *
      */
     public void deposit(AccountNumber number, double amount) {
         
@@ -141,9 +131,7 @@ public class AccountDatabase {
     }
 
     /**
-     *
      * Prints the accounts in the order they were stored
-     *
      * @return A string of all accounts in order
      */
     public String printDatabaseInOrderStored() {
@@ -276,7 +264,6 @@ public class AccountDatabase {
 
     /**
      * Removes an account from the database and moves it to the archive
-     *
      * @param account The account to remove
      */
     public void remove(Account account){
