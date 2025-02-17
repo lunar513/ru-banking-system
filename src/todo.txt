@@ -16,14 +16,11 @@ exception^: You CAN use System.out statements ONLY in the print() methods listed
                                                                         public void printByHolder() {}
                                                                         public void printByType()
 
-*** You must use an “in-place” sorting algorithm to implement the sorting, i.e., the order of the objects in the
-array will be rearranged after the sorting without using an additional array. You CANNOT use
-Arrays.sort() or System.arraycopy() or any other Java library classes or utilities for sorting. You must
-write the code yourself to sort the list. You will lose 10 points for the violation.
-
 
 - add javadocs
+
 - check coding standards on canvas
+
 - double check method signautures (names, return types, parameter types, etc)
 
 last to do: change date class so it doesnt copy nadines exactly
