@@ -90,6 +90,23 @@ public class Profile implements Comparable <Profile> {
         }
         return false;
     }
+
+
+
+    public static void main(String[] args) {
+
+        testProfile("John", "Doe",  new Date(11, 12, 2012));
+        testProfile("John", "Doe",  new Date(14, 11, 2000));
+        testProfile("Debbie", "Ryan",  new Date(20, 10, 2001));
+        testProfile("Sheryl", "Zmith",  new Date(25, 9, 2003));
+        testProfile("Kathy", "Robin",  new Date(20, 8, 2007));
+    }
+
+    public static void testProfile(String fname, String lname, Date dob) {
+
+        Profile prof = new Profile (fname, lname, dob);
+
+    }
     
 
 }//end class
