@@ -209,7 +209,6 @@ public class TransactionManager {
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
         Account[] arr = database.getAccounts();
         int size = database.getSize();
-        String temp = tokens[1] + " " + tokens[2];
 
         if (commandIsNumber) { // C 12345789
 
@@ -228,6 +227,7 @@ public class TransactionManager {
             System.out.println(stringNumber + " account does not exist.");
 
         } else { // C Kate Lindsey 8/31/2001
+            String temp = tokens[1] + " " + tokens[2];
             boolean deleted = false;
             String name = "";
             Date date = new Date(tokens[3]);
