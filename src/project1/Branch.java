@@ -63,4 +63,4 @@ public enum Branch {
                 " + Zip: " + this.zip;
     }
 
-}
+}//end class
