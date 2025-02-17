@@ -34,7 +34,7 @@ public class Account implements Comparable<Account> {
     }
 
     /**
-     * Constructs an Account with a branch
+     * Constructs an Account with a branch.
      * @param branch The branch where the account is held.
      */
     public Account(Branch branch) { this.branch = branch; }

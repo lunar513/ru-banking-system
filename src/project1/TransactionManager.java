@@ -19,8 +19,8 @@ public class TransactionManager {
     public static void main(String[] args) { }
 
     /**
-     * Runs the transaction manager, continuously processing user commands
-     * until the user enters 'Q' to quit
+     * Runs the transaction manager, continuously processing user commands.
+     * until the user enters 'Q' to quit.
      */
     public void run() {
         System.out.println("TransactionManager is running.");
@@ -39,8 +39,8 @@ public class TransactionManager {
     }
 
     /**
-     * Processes a given command based on user input and executes the corresponding operation
-     * @param command The command entered by the user
+     * Processes a given command based on user input and executes the corresponding operation.
+     * @param command The command entered by the user.
      * @param tokens
      */
     public void processCommand(String command, String [] tokens){
