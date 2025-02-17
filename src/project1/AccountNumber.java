@@ -9,8 +9,6 @@ import java.util.Random;
  */
 public class AccountNumber implements Comparable <AccountNumber>{
     public static final int SEED = 9999;
-    public static final int SEEDLENGTH = 4;
-    private static final Random RANDOM = new Random();
 
     private Branch branch;
     private AccountType type;
@@ -36,6 +34,7 @@ public class AccountNumber implements Comparable <AccountNumber>{
      * @return A 4-digit string representing the account number.
      */
     public String generateNumber(){
+        Random RANDOM = new Random();
         int serialNumber = RANDOM.nextInt(SEED + 1);
         return String.format("%04d", serialNumber);
     }

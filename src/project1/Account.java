@@ -8,6 +8,7 @@ public class Account implements Comparable<Account> {
     private AccountNumber number;
     private Profile holder;
     private double balance;
+
     private Branch branch;
     private AccountType type;
 

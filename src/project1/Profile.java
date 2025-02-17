@@ -78,7 +78,7 @@ public class Profile implements Comparable <Profile> {
      */
     @Override
     public int compareTo (Profile other){
-        return this.lname.compareTo(other.lname);
+        return this.lname.compareToIgnoreCase(other.lname);
     }
 
     /**

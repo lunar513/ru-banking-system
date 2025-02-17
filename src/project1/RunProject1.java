@@ -21,4 +21,3 @@ O  moneymarket  edison   August Doe 2/21/2003 1300
 O  checking  warren   Emily Smith 9/19/2002 600
 
 */
-// W 200030432 100

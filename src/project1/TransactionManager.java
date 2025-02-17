@@ -133,7 +133,6 @@ public class TransactionManager {
             System.out.println("For input string: \"" + stringAmount + "\" - not a valid amount.");
             return;
         }
-
         double withdrawAmount = Double.parseDouble(stringAmount);
         if (withdrawAmount <= 0 ){
             System.out.println(withdrawAmount + " withdrawal amount cannot be 0 or negative.");
