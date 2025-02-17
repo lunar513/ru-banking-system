@@ -149,6 +149,36 @@ public class Date implements Comparable <Date>{
             return this.year == other.year && this.month == other.month && this.day == other.day;
     }
 
+    /*
+    O  checking piscataway  Damon Doe 11/19/2012 400
+    O  savings  princeton   Zach Austin 9/19/2026 600
+    O  moneymarket  edison   August Doe 13/21/2003 1300
+    O  checking  warren   Emily Smith 9/40/2002 600
+    */
+
+    public static void main(String[] args) {
+
+        Date[] testDates = {
+                new Date(19, 11, 2012), // not 18 but a valid calender date
+                new Date(18, 9, 2026),  // future date
+                new Date(21, 13, 2003), // month doesn't exist
+                new Date(40, 8, 2002),  // day doesn't exist
+                new Date(29, 2, 2024),  // leap year
+                new Date(29, 2, 2023),  // not a leap year
+        };
+
+        System.out.println("Testing isValid() method:\n");
+        for (Date d : testDates) {
+            if (d.isValid()){
+                System.out.println(d.month + "/" + d.day + "/" + d.year + " valid");
+            }
+            else {
+                System.out.println( d.month + "/" + d.day + "/" + d.year + " not valid" );
+            }
+        }
+    }
+
+
 }//end class
 
 
