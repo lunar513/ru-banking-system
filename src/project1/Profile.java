@@ -126,7 +126,7 @@ public class Profile implements Comparable <Profile> {
     }
 
     public static void main(String[] args) {
-        Profile debbie = new Profile("John", "Doe", new Date("11/11/2002"));
+        Profile debbie = new Profile("Debbie", "Ryan", new Date("11/11/2002"));
         Profile john = new Profile("John", "Doe", new Date("11/12/2003"));
         Profile sheryl = new Profile("Sheryl", "Doe", new Date("10/16/2003"));
         Profile kathy = new Profile("Sheryl", "Zmith", new Date("9/12/2003"));
@@ -141,7 +141,7 @@ public class Profile implements Comparable <Profile> {
         Profile christian = new Profile("Christian", "Espinal", new Date("08/12/2003"));
         Profile christian2 = new Profile("Christian", "Espinal", new Date("08/12/2003"));
 
-        System.out.println(debbie.compareTo(john));
+        System.out.println(john.compareTo(debbie));
         System.out.println(megumi.compareTo(yuji));
         System.out.println(sheryl.compareTo(kathy));
         System.out.println(matthew.compareTo(ashley));

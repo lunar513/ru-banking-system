@@ -42,6 +42,8 @@ public class Date implements Comparable <Date>{
         this.year = calendar.get(Calendar.YEAR);
         this.month = calendar.get(Calendar.MONTH);
         this.day = calendar.get(Calendar.DATE);
+        isValid();
+
     }
 
     /**
@@ -60,6 +62,10 @@ public class Date implements Comparable <Date>{
         // Adjust for leap year in February.
         if (month == 2 && isLeapYear(year)) {
             daysInMonth[2] = 29;
+        }
+
+        if (year < 1900){
+            return false;
         }
 
         // Check if the day is within valid range.
