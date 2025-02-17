@@ -72,24 +72,31 @@ public class Profile implements Comparable <Profile> {
     }
 
     /**
-     * Compares this profile with another profile based on last name
+     * Compares this profile with another profile based on last name, first name, and finally date
      * @param other The profile to compare with
      * @return A -1,0, or  1
      */
     @Override
     public int compareTo (Profile other){
         int lastNameComparison = this.lname.compareToIgnoreCase(other.lname);
-        if (lastNameComparison != 0) {
-            return lastNameComparison;
+        if (lastNameComparison < 0) {
+            return -1;
+        } else if (lastNameComparison > 0) {
+            return 1;
         }
-
         int firstNameComparison = this.fname.compareToIgnoreCase(other.fname);
-        if (firstNameComparison != 0) {
-            return firstNameComparison;
+        if (firstNameComparison < 0) {
+            return -1;
+        } else if (firstNameComparison > 0) {
+            return 1;
         }
-
-        return this.dob.compareTo(other.dob);
-        //return this.lname.compareToIgnoreCase(other.lname);
+        int dobComparison = this.dob.compareTo(other.dob); // Assuming Date class implements Comparable<Date>
+        if (dobComparison < 0) {
+            return -1;
+        } else if (dobComparison > 0) {
+            return 1;
+        }
+        return 0;
     }
 
     /**
@@ -121,17 +128,28 @@ public class Profile implements Comparable <Profile> {
 
 
     public static void main(String[] args) {
-
-//        testProfile("John", "Doe",  new Date(11/12/2012));
-//        testProfile("John", "Doe",  new Date(14/11/2000));
-//        testProfile("Debbie", "Ryan",  new Date(20/10/2001));
-//        testProfile("Sheryl", "Zmith",  new Date(25/9/2003));
-//        testProfile("Kathy", "Robin",  new Date(20/8/2007));
-
-        Profile john = new Profile("John", "Doe", new Date("11/12/2003"));
         Profile debbie = new Profile("John", "Doe", new Date("11/11/2002"));
-        System.out.println(john.compareTo(debbie));
+        Profile john = new Profile("John", "Doe", new Date("11/12/2003"));
+        Profile sheryl = new Profile("Sheryl", "Doe", new Date("10/16/2003"));
+        Profile kathy = new Profile("Sheryl", "Zmith", new Date("9/12/2003"));
+        Profile matthew = new Profile("Matthew", "Parker", new Date("12/23/2002"));
+        Profile ashley = new Profile("Ashley", "Arlington", new Date("10/05/2003"));
+        Profile gojo = new Profile("Gojo", "Saturo", new Date("12/19/1989"));
+        Profile levi = new Profile("Levi", "Ackerman", new Date("12/25/1990"));
+        Profile naruto = new Profile("Naruto", "Uzumaki", new Date("10/10/2003"));
+        Profile sasuke = new Profile("Sasuke", "Uchiha", new Date("7/23/2003"));
+        Profile megumi = new Profile("Megumi", "Fushiguro", new Date("1/05/1955"));
+        Profile yuji = new Profile("Yuji", "Itadori", new Date("10/14/1976"));
+        Profile christian = new Profile("Christian", "Espinal", new Date("08/12/2003"));
+        Profile christian2 = new Profile("Christian", "Espinal", new Date("08/12/2003"));
 
+        System.out.println(debbie.compareTo(john));
+        System.out.println(megumi.compareTo(yuji));
+        System.out.println(sheryl.compareTo(kathy));
+        System.out.println(matthew.compareTo(ashley));
+        System.out.println(gojo.compareTo(levi));
+        System.out.println(naruto.compareTo(sasuke));
+        System.out.println(christian.compareTo(christian2));
     }
 
     
