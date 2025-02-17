@@ -204,7 +204,7 @@ public class Account implements Comparable<Account> {
     }
 
     /**
-     * Checks if the deposit amount is valid
+     * Checks if the deposit amount is valid.
      * @param tempDeposit
      */
     public String checkDeposit(String tempDeposit, AccountType type){
