@@ -1,7 +1,10 @@
 package project1;
-
 import java.util.Random;
 
+/**
+ *
+ * @author Christian Espinal, Joelany Morales
+ */
 public class AccountNumber implements Comparable <AccountNumber>{
     public static final int SEED = 9999;
     public static final int SEEDLENGTH = 4;

@@ -1,7 +1,10 @@
 package project1;
-
 import java.util.Scanner;
 
+/**
+ *
+ * @author Christian Espinal, Joelany Morales
+ */
 public class TransactionManager {
     
     Scanner input = new Scanner (System.in);
@@ -9,6 +12,9 @@ public class TransactionManager {
 
     public static void main(String[] args) { }
 
+    /**
+     *
+     */
     public void run() {
         System.out.println("project1.TransactionManager is running.");
         while (true) {
@@ -25,6 +31,9 @@ public class TransactionManager {
         }
     }
 
+    /**
+     *
+     */
     public void processCommand(String command, String [] tokens){
         switch (command){
             case "O": // open account
@@ -62,6 +71,9 @@ public class TransactionManager {
         }
     }
 
+    /**
+     *
+     */
     public void openCommandHelper(String [] tokens) {
         Account acc = new Account();
         String s = acc.openAccount(tokens);
@@ -74,6 +86,9 @@ public class TransactionManager {
         }
     }
 
+    /**
+     *
+     */
     public String checkBranch(String branchCode) {
         switch (branchCode) {
             case "100":
@@ -91,6 +106,9 @@ public class TransactionManager {
         }
     }
 
+    /**
+     *
+     */
     public void withdraw(String[] tokens) {
         double amount = Double.parseDouble(tokens[2]);
         Account[] arr = database.getAccounts();
@@ -110,6 +128,9 @@ public class TransactionManager {
         System.out.print("Withdraw Unsuccesful. project1.Account not found.");
     }
 
+    /**
+     *
+     */
     public void deposit(String[] tokens) {
         double amount = Double.parseDouble(tokens[2]);
         Account[] arr = database.getAccounts();
@@ -129,6 +150,9 @@ public class TransactionManager {
         System.out.print("Deposit Unsuccesful. project1.Account not found.");
     }
 
+    /**
+     *
+     */
     public void remove(String[] tokens) { 
 
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
@@ -165,4 +189,4 @@ public class TransactionManager {
 
     }
 
-}
+}//end class

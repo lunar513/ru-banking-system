@@ -191,6 +191,9 @@ public class Account implements Comparable<Account> {
         }
     }
 
+    /**
+     *
+     */
     public String checkDeposit(String tempDeposit){
         try{
             double deposit = Double.parseDouble(tempDeposit);
@@ -205,6 +208,5 @@ public class Account implements Comparable<Account> {
         //other
         return "valid deposit";
     }
-
 
 }//end class

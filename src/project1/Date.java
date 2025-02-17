@@ -1,18 +1,27 @@
 package project1;
-
 import java.util.Calendar;
 
+/**
+ *
+ * @author Christian Espinal, Joelany Morales
+ */
 public class Date implements Comparable <Date>{
     private int year;
     private int month;
     private int day;
 
+    /**
+     *
+     */
     public Date (int day, int month, int year){
         this.day = day;
         this.month = month;
         this.year = year;
     }
 
+    /**
+     *
+     */
     public Date (String date) {
         String[] splitDate = date.split("/");
         this.month = Integer.parseInt(splitDate[0]);
@@ -20,6 +29,9 @@ public class Date implements Comparable <Date>{
         this.year = Integer.parseInt(splitDate[2]);
     }
 
+    /**
+     *
+     */
     public Date() {
         Calendar calendar = Calendar.getInstance();
         this.year = calendar.get(Calendar.YEAR);
@@ -27,6 +39,9 @@ public class Date implements Comparable <Date>{
         this.day = calendar.get(Calendar.DATE);
     }
 
+    /**
+     *
+     */
     public boolean isValid() {
         // Months with 31 days
         int[] daysInMonth = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
@@ -45,7 +60,9 @@ public class Date implements Comparable <Date>{
         return day >= 1 && day <= daysInMonth[month];
     }
 
-
+    /**
+     *
+     */
     private boolean isLeapYear(int year) {
         if (year % Constants.QUADRENNIAL == 0) {
             if (year % Constants.CENTENNIAL == 0) {
@@ -56,6 +73,9 @@ public class Date implements Comparable <Date>{
         return false;
     }
 
+    /**
+     *
+     */
     public boolean isUnder18() {
         Calendar todaysDate = Calendar.getInstance();
         int currentYear = todaysDate.get(Calendar.YEAR);
@@ -75,6 +95,9 @@ public class Date implements Comparable <Date>{
         return false;
     }
 
+    /**
+     *
+     */
     public boolean isTodayOrFuture() {
         Calendar todaysDate = Calendar.getInstance();
         int currentYear = todaysDate.get(Calendar.YEAR);
@@ -93,6 +116,9 @@ public class Date implements Comparable <Date>{
         return false;
     }
 
+    /**
+     *
+     */
     @Override
     public int compareTo (Date other){
         if (this.year != other.year)
@@ -102,11 +128,17 @@ public class Date implements Comparable <Date>{
         return this.day - other.day;
     }
 
+    /**
+     *
+     */
     @Override
     public String toString() {
         return String.format("%02d/%02d/%d", month, day, year);
     }
 
+    /**
+     *
+     */
     @Override
     public boolean equals (Object obj){
         if (this == obj)

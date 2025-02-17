@@ -1,18 +1,27 @@
 package project1;
 
+/**
+ * Represents a bank account database
+ * @author Christian Espinal, Joelany Morales
+ */
 public class AccountDatabase {
     private Account[] accounts;
     private int size;
     private Archive archive;
 
-    //new
 
+    /**
+     *
+     */
     public AccountDatabase() {
         this.accounts = new Account[4];
         this.size = 0;
         this.archive = new Archive();
     }
 
+    /**
+     *
+     */
     private int find(Account account){
         for (int i = 0; i < size; i++) {
             if (accounts[i].equals(account)) {
@@ -22,14 +31,23 @@ public class AccountDatabase {
         return Constants.NOT_FOUND; 
     }
 
+    /**
+     *
+     */
     public int getSize(){
         return size;
     }
 
+    /**
+     *
+     */
     public Account[] getAccounts(){
         return accounts;
     }
 
+    /**
+     *
+     */
     private void grow(){
         int newSize = accounts.length * 2;  // Double the size
         Account[] newAccounts = new Account[newSize];  // Create a new array
@@ -40,10 +58,16 @@ public class AccountDatabase {
         accounts = newAccounts;
     }
 
+    /**
+     *
+     */
     public boolean contains(Account account){
         return find(account) != Constants.NOT_FOUND;
     }
 
+    /**
+     *
+     */
     public boolean profileAndTypeExists (Profile profile, AccountType type){
         
         for (int i = 0; i < size; i++) {
@@ -54,6 +78,9 @@ public class AccountDatabase {
         return false;
     }
 
+    /**
+     *
+     */
     public void add(Account account){ // adds account to database 
         if (profileAndTypeExists(account.getHolder(), account.getType())) {
             System.out.println("project1.Account already exists in database.");
@@ -66,7 +93,9 @@ public class AccountDatabase {
         // System.out.println(account.getType() + " account " + account.getAccountNumber() + " has been opened");
     }
 
-
+    /**
+     *
+     */
     public boolean withdraw(AccountNumber number, double amount) {
         
         for (int i = 0; i < size; i++) {
@@ -96,6 +125,9 @@ public class AccountDatabase {
 
     }
 
+    /**
+     *
+     */
     public void deposit(AccountNumber number, double amount) {
         
         for (int i = 0; i < size; i++) {
@@ -106,6 +138,9 @@ public class AccountDatabase {
         }
     }
 
+    /**
+     *
+     */
     public String printDatabaseInOrderStored() {
         if (size == 0) {
             return "project1.Account database is empty!";
@@ -121,6 +156,9 @@ public class AccountDatabase {
 
     }
 
+    /**
+     *
+     */
     public void printArchive() {
         archive.print();
     }
@@ -129,7 +167,7 @@ public class AccountDatabase {
      * displays the list of accounts in the database, ordered by the branch
      * locations first, by county and then by the city name
      */
-    public void printByBranch() {// first by county and then by the city name.
+    public void printByBranch() {
 
         if (size == 0) {
             System.out.println("Database is empty.");
@@ -164,7 +202,7 @@ public class AccountDatabase {
      * display the list of accounts ordered by the account holder’s profile, last name, first name, date
      * of birth, and then by the account number.
      */
-    public void printByHolder() {//last name, first name, date of birth, and then by the account number.
+    public void printByHolder() {
         if (size == 0) {
             System.out.println("Database is empty.");
             return;
@@ -197,6 +235,9 @@ public class AccountDatabase {
         }
     }
 
+    /**
+     *
+     */
     public void printByType() {//ordered by account type, then by account number
         System.out.println("Accounts Sorted by Type:");
         if (size == 0) {
@@ -228,6 +269,9 @@ public class AccountDatabase {
         }
     }
 
+    /**
+     *
+     */
     public void remove(Account account){ //replace it with the last item, close account and move it to archive 
         archive.add(account);
         int index = find(account);
@@ -241,4 +285,4 @@ public class AccountDatabase {
         System.out.println("Remove successful. project1.Account is in the archive.");
     }
 
-}
+}//end class
