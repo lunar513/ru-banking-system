@@ -36,19 +36,26 @@ public class Account implements Comparable<Account> {
      * Constructs an Account with a branch.
      * @param branch The branch where the account is held.
      */
-    public Account(Branch branch) { this.branch = branch; }
+    public Account(Branch branch) {
+
+        this.branch = branch;
+    }
 
     /**
      * Gets the branch of this account.
      * @return The account branch.
      */
-    public Branch getBranch() { return this.branch; }
+    public Branch getBranch() {
+
+        return this.branch;
+    }
 
     /**
      * Gets the account number of this account.
      * @return The account number.
      */
     public AccountNumber getAccountNumber() {
+
         return this.number;
     }
 
@@ -57,6 +64,7 @@ public class Account implements Comparable<Account> {
      * @return The account balance.
      */
     public double getBalance() {
+
         return this.balance;
     }
 
@@ -65,6 +73,7 @@ public class Account implements Comparable<Account> {
      * @return The account holder's profile.
      */
     public Profile getHolder(){
+
         return this.holder;
     }
 
@@ -73,6 +82,7 @@ public class Account implements Comparable<Account> {
      * @return The account type.
      */
     public AccountType getType(){
+
         return this.type;
     }
 
@@ -81,6 +91,7 @@ public class Account implements Comparable<Account> {
      * @param type The new account type.
      */
     public void setType(AccountType type){
+
         this.type = type;
     }
 
@@ -91,6 +102,7 @@ public class Account implements Comparable<Account> {
      */
     @Override
     public int compareTo (Account other){
+
         return this.number.compareTo(other.number);
     }   
 
@@ -100,7 +112,8 @@ public class Account implements Comparable<Account> {
      */
     @Override
     public String toString() {
-        return "Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance + "] Branch["+ branch.name() + "]";
+        return "Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance
+                + "] Branch["+ branch.name() + "]";
     }
 
     /**
@@ -189,6 +202,7 @@ public class Account implements Comparable<Account> {
      * @param amount The amount of money wanted to withdraw.
      */
     public void withdraw (double amount){
+
         this.balance -= amount;
     }
 

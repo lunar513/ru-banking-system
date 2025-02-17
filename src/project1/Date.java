@@ -187,9 +187,7 @@ public class Date implements Comparable <Date>{
         System.out.println(testDate4.isValid());
         System.out.println(testDate5.isValid());
         System.out.println(testDate6.isValid());
-
     }
-    //4 invalid 2 valid
 
 }//end class
 
