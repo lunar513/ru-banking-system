@@ -128,8 +128,8 @@ public class Account implements Comparable<Account> {
             return commandArr[1] + " - invalid account type.";
         }
         AccountType temp = AccountType.valueOf(accountType);
+
         this.type = temp;
-    
         String cityName = commandArr[2].toUpperCase();
         if (!cityName.equals("EDISON") && !cityName.equals("BRIDGEWATER") && 
             !cityName.equals("PRINCETON") && !cityName.equals("PISCATAWAY") && 
@@ -169,19 +169,18 @@ public class Account implements Comparable<Account> {
         // check if profile exists
         if (database.profileAndTypeExists(holder, type) == true) {
             // John Doe already has a checking account.
-            return fname + " " + lname + " already has a checking account.";
+            return fname + " " + lname + " already has a " + type + " account.";
         }
 
 //        String tempDeposit = commandArr[6];
-        if (!checkDeposit(tempDeposit).equals("valid deposit")) {
-            return checkDeposit(tempDeposit);
+        if (!checkDeposit(tempDeposit, type).equals("valid deposit")) {
+            return checkDeposit(tempDeposit, type);
+
         }
 
         double deposit = Double.parseDouble(tempDeposit);
         this.balance = deposit;
-    
         this.number = new AccountNumber(branch, temp);
-    
         String s = this.type.name() + " account " + this.getAccountNumber().toString() + " has been opened";
         return s;
     }
@@ -209,7 +208,7 @@ public class Account implements Comparable<Account> {
      * Checks if the deposit amount is valid
      * @param tempDeposit
      */
-    public String checkDeposit(String tempDeposit){
+    public String checkDeposit(String tempDeposit, AccountType type){
         try{
             double deposit = Double.parseDouble(tempDeposit);
         } catch (NumberFormatException e) {
@@ -218,6 +217,9 @@ public class Account implements Comparable<Account> {
         double deposit = Double.parseDouble(tempDeposit);
         if (deposit <= 0 ){
             return "Initial deposit cannot be 0 or negative.";
+        }
+        if (type.equals(AccountType.MONEYMARKET) && deposit < 2000){
+            return "Minimum of $2,000 to open a Money Market account.";
         }
         //abc
         //other

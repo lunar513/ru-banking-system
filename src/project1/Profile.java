@@ -84,8 +84,8 @@ public class Profile implements Comparable <Profile> {
     public boolean equals(Object obj){
         if (obj instanceof Profile) {
             Profile profile = (Profile) obj;
-            return this.fname.equals(profile.getfname()) && 
-                this.lname.equals(profile.getlname()) && 
+            return this.fname.equalsIgnoreCase(profile.getfname()) &&
+                this.lname.equalsIgnoreCase(profile.getlname()) &&
                 this.dob.equals(profile.getDate());
         }
         return false;
