@@ -9,7 +9,6 @@ import java.util.Random;
  */
 public class AccountNumber implements Comparable <AccountNumber>{
     public static final int SEED = 9999;
-
     private Branch branch;
     private AccountType type;
     private String number;

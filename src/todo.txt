@@ -1,7 +1,3 @@
-- check: The initial deposit amount is 0 or negative, or below $2,000 for a money market savings account.
-- check: The date of birth shall be given in a mm/dd/yyyy format
-- for withdraw/deposit: The user may enter an integer or a decimal number, as well as an invalid amount, such as 0 or negative, or enter a
-non-numeric data token (need to check for invalid inputs and say for ex. "Unsuccessful deposit. Amount is negative.")
 
  
 *** More info about these two bullets in #12 on pdf:

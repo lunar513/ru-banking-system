@@ -10,7 +10,7 @@ public class AccountDatabase {
     private Archive archive;
 
     /**
-     *
+     * Builds an AccountDatabase size 4
      */
     public AccountDatabase() {
         this.accounts = new Account[4];
@@ -19,7 +19,9 @@ public class AccountDatabase {
     }
 
     /**
-     *
+     * Finds the index of the given account in the database
+     * @param account The account to find
+     * @return The index of the account if found
      */
     private int find(Account account){
         for (int i = 0; i < size; i++) {
@@ -32,21 +34,25 @@ public class AccountDatabase {
 
 
     /**
+     * Gets the number of accounts currently in the database
      *
+     * @return Size of the database
      */
     public int getSize(){
         return size;
     }
 
     /**
+     * Retrieves the list of accounts in the database
      *
+     * @return Array of accounts
      */
     public Account[] getAccounts(){
         return accounts;
     }
 
     /**
-     *
+     * Doubles the capacity of the account array when full
      */
     private void grow(){
         int newSize = accounts.length * 2;  // Double the size
@@ -59,6 +65,10 @@ public class AccountDatabase {
     }
 
     /**
+     *Checks if the database contains a given account
+     *
+     * @param account The account to check
+     * @return True if the account exists
      *
      */
     public boolean contains(Account account){
@@ -66,7 +76,11 @@ public class AccountDatabase {
     }
 
     /**
+     * Checks if an account with the specified profile and account type exists.
      *
+     * @param profile The profile to search for
+     * @param type The account type to search for
+     * @return True if an account with the given profile and type exists
      */
     public boolean profileAndTypeExists (Profile profile, AccountType type){
         
@@ -79,6 +93,9 @@ public class AccountDatabase {
     }
 
     /**
+     * Adds an account to the database
+     *
+     * @param account The account to be added
      *
      */
     public void add(Account account){ // adds account to database
@@ -89,7 +106,11 @@ public class AccountDatabase {
     }
 
     /**
+     * Withdraws a specified amount from an account with the given account number
      *
+     * @param number The account number
+     * @param amount The amount to withdraw
+     * @return True if the withdrawal is successful
      */
     public boolean withdraw(AccountNumber number, double amount) {
         
@@ -104,6 +125,10 @@ public class AccountDatabase {
     }
 
     /**
+     * Deposits a specified amount into an account with the given account number
+     *
+     * @param number The account number
+     * @param amount The amount to deposit
      *
      */
     public void deposit(AccountNumber number, double amount) {
@@ -117,6 +142,9 @@ public class AccountDatabase {
 
     /**
      *
+     * Prints the accounts in the order they were stored
+     *
+     * @return A string of all accounts in order
      */
     public String printDatabaseInOrderStored() {
         if (size == 0) {
