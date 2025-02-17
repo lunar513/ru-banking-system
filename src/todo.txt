@@ -1,0 +1,30 @@
+- check: The initial deposit amount is 0 or negative, or below $2,000 for a money market savings account.
+- check: The date of birth shall be given in a mm/dd/yyyy format
+- for withdraw/deposit: The user may enter an integer or a decimal number, as well as an invalid amount, such as 0 or negative, or enter a
+non-numeric data token (need to check for invalid inputs and say for ex. "Unsuccessful deposit. Amount is negative.")
+
+ 
+*** More info about these two bullets in #12 on pdf:
+- Profile: You MUST include a testbed main() in this class or lose 8 points. You CAN use System.out in the
+testbed main() to display the test results.
+- Date: You MUST include a testbed main() in this class or lose 12 points.
+
+*** move all system.out.prints() in transaction manager (can NOT be in any other classes)
+exception^: You CAN use System.out statements ONLY in the print() methods listed here:
+                                                                        printArchive() //print closed accounts
+                                                                        public void printByBranch() {}
+                                                                        public void printByHolder() {}
+                                                                        public void printByType()
+
+*** You must use an “in-place” sorting algorithm to implement the sorting, i.e., the order of the objects in the
+array will be rearranged after the sorting without using an additional array. You CANNOT use
+Arrays.sort() or System.arraycopy() or any other Java library classes or utilities for sorting. You must
+write the code yourself to sort the list. You will lose 10 points for the violation.
+
+
+- add javadocs
+- check coding standards on canvas
+- double check method signautures (names, return types, parameter types, etc)
+
+last to do: change date class so it doesnt copy nadines exactly
+- also make sure that 1, 2, 3, etc (jan, feb, march, etc) represent months into constants (see how i did it for the Constant class -> CENTENIAL, etc)
