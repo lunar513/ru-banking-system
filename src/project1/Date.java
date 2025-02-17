@@ -158,25 +158,26 @@ public class Date implements Comparable <Date>{
 
     public static void main(String[] args) {
 
-        Date[] testDates = {
-                new Date(19, 11, 2012), // not 18 but a valid calender date
-                new Date(18, 9, 2026),  // future date
-                new Date(21, 13, 2003), // month doesn't exist
-                new Date(40, 8, 2002),  // day doesn't exist
-                new Date(29, 2, 2024),  // leap year
-                new Date(29, 2, 2023),  // not a leap year
-        };
-
-        System.out.println("Testing isValid() method:\n");
-        for (Date d : testDates) {
-            if (d.isValid()){
-                System.out.println(d.month + "/" + d.day + "/" + d.year + " valid");
-            }
-            else {
-                System.out.println( d.month + "/" + d.day + "/" + d.year + " not valid" );
-            }
-        }
+        testDate(11, 19, 2012);
+        testDate(9, 19, 2026);
+        testDate(13, 21, 2003);
+        testDate(9, 40, 2002);
+        testDate(2, 29, 2024);
+        testDate(2, 29, 2023);
     }
+    public static void testDate(int month, int day, int year) {
+        Date date = new Date(day, month, year);
+        if (date.isValid()){
+            System.out.println(date + " valid");
+        }
+        else {
+            System.out.println(date + " not valid");
+        }
+
+    }
+
+
+
 
 
 }//end class
