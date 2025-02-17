@@ -2,7 +2,7 @@ package project1;
 
 /**
  * Represents a bank account database
- * @author Christian Espinal, Joelany Morales
+ *
  */
 public class AccountDatabase {
     private Account[] accounts;
