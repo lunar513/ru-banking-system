@@ -81,10 +81,10 @@ public class AccountDatabase {
      *
      */
     public void add(Account account){ // adds account to database 
-        if (profileAndTypeExists(account.getHolder(), account.getType())) {
-            System.out.println("project1.Account already exists in database.");
-            return;
-        }
+//        if (profileAndTypeExists(account.getHolder(), account.getType())) {
+//            System.out.println("Account already exists in database.");
+//            return;
+//        }
         if (size == accounts.length) {
             grow(); // double the array size if full
         }
@@ -119,7 +119,7 @@ public class AccountDatabase {
             }
         }
         
-        System.out.println("Unable to withdraw. project1.Account not found.");
+        System.out.println("Unable to withdraw. Account not found.");
         return false;
 
     }

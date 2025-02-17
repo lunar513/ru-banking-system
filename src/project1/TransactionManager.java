@@ -16,7 +16,7 @@ public class TransactionManager {
      *
      */
     public void run() {
-        System.out.println("project1.TransactionManager is running.");
+        System.out.println("TransactionManager is running.");
         while (true) {
             String commandLine = input.nextLine().trim();
             if (commandLine.isEmpty())
@@ -76,7 +76,7 @@ public class TransactionManager {
      */
     public void openCommandHelper(String [] tokens) {
         Account acc = new Account();
-        String s = acc.openAccount(tokens);
+        String s = acc.openAccount(tokens, database);
         String[] words = s.split(" ");
         if (words[words.length - 1].equals("opened")) {
             database.add(acc);
