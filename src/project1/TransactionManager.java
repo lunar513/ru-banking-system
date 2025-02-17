@@ -13,7 +13,7 @@ public class TransactionManager {
     AccountDatabase database = new AccountDatabase();
 
     /**
-     * entry point of the program
+     * entry point of the program.
      * @param args
      */
     public static void main(String[] args) { }
@@ -81,8 +81,8 @@ public class TransactionManager {
     }
 
     /**
-     * Helper method to open an account based on user input
-     * @param tokens
+     * Helper method to open an account based on user input.
+     * @param tokens user input.
      */
     public void openCommandHelper(String [] tokens) {
         Account acc = new Account();
@@ -97,9 +97,9 @@ public class TransactionManager {
     }
 
     /**
-     * Checks if a given branch code corresponds to a valid branch location
-     * @param branchCode The branch code as a string
-     * @return The branch location name or "invalid"
+     * Checks if a given branch code corresponds to a valid branch location.
+     * @param branchCode The branch code as a string.
+     * @return The branch location name or "invalid".
      */
     public String checkBranch(String branchCode) {
         switch (branchCode) {
@@ -119,27 +119,24 @@ public class TransactionManager {
     }
 
     /**
-     * Processes a withdrawal transaction for an account
-     * @param tokens
+     * Processes a withdrawal transaction for an account.
+     * @param tokens user input.
      */
     public void withdraw(String[] tokens) {
         Account[] arr = database.getAccounts();
         String stringAmount = tokens[2];
         String stringNumber = tokens[1];
         String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());
-
         boolean exists = false;
         for(int i = 0; i < database.getSize() - 1; i++){
             if (arr[i].getAccountNumber().toString().equals(stringNumber)){
                 exists = true;
             }
         }
-
         if (exists == false){
             System.out.println(stringNumber + " does not exist");
             return;
         }
-
         try{
             double amount = Double.parseDouble(stringAmount);
         } catch (NumberFormatException e) {
@@ -151,11 +148,9 @@ public class TransactionManager {
             System.out.println(withdrawAmount + " withdrawal amount cannot be 0 or negative.");
             return;
         }
-
         for (int i = 0; i < database.getSize() - 1; i++) {
             if (arr[i].getAccountNumber().get4Number().equals(fourDigitNumber)) {
                 AccountNumber accNumber = arr[i].getAccountNumber();
-
                 if (arr[i].getBalance() >= withdrawAmount) {
                     if (arr[i].getType().equals(AccountType.MONEYMARKET)) {
                         double currentBalance = arr[i].getBalance();
@@ -175,7 +170,6 @@ public class TransactionManager {
                 return;
             }
         }
-
     }
 
     /**
