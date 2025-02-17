@@ -20,5 +20,10 @@ O  savings  princeton   Zach Austin 9/19/2004 600
 O  moneymarket  edison   August Doe 2/21/2003 1300
 O  checking  warren   Emily Smith 9/19/2002 600
 
-*/
+
+    O  checking piscataway  Damon Doe 11/19/2012 400
+    O  savings  princeton   Zach Austin 9/19/2026 600
+    O  moneymarket  edison   August Doe 13/21/2003 1300
+    O  checking  warren   Emily Smith 9/40/2002 600
+    */
 // W 200030432 100

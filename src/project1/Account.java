@@ -168,11 +168,9 @@ public class Account implements Comparable<Account> {
 
         // check if profile exists
         if (database.profileAndTypeExists(holder, type) == true) {
-            // John Doe already has a checking account.
             return fname + " " + lname + " already has a " + type + " account.";
         }
 
-//        String tempDeposit = commandArr[6];
         if (!checkDeposit(tempDeposit, type).equals("valid deposit")) {
             return checkDeposit(tempDeposit, type);
 

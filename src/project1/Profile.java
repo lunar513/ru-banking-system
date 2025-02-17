@@ -121,7 +121,6 @@ public class Profile implements Comparable <Profile> {
     public static void testProfile(String fname, String lname, Date dob) {
 
         Profile prof = new Profile (fname, lname, dob);
-
     }*/
     
 

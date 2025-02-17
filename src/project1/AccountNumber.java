@@ -94,7 +94,6 @@ public class AccountNumber implements Comparable <AccountNumber>{
     /**
      * Checks whether this account number is equal to another object.
      * Two account numbers are equal if they have the same branch, type, and serial number.
-     *
      * @param obj The object to compare against.
      * @return true if the objects are equal, false otherwise.
      */

@@ -2,7 +2,8 @@ package project1;
 import java.util.Calendar;
 
 /**
- *
+ * Represents a Date with day, month, and year
+ * Implements Comparable for date comparison
  * @author Christian Espinal, Joelany Morales
  */
 public class Date implements Comparable <Date>{
@@ -11,7 +12,10 @@ public class Date implements Comparable <Date>{
     private int day;
 
     /**
-     *
+     * Constructs a Date object with the given day, month, and year
+     * @param day   The day of the month
+     * @param month The month
+     * @param year  The year
      */
     public Date (int day, int month, int year){
         this.day = day;
@@ -20,7 +24,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * makes a Date object from a string in the format "MM/DD/YYYY"
+     * @param date a string representing the date in "MM/DD/YYYY" format
      */
     public Date (String date) {
         String[] splitDate = date.split("/");
@@ -30,7 +35,7 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Constructs a Date object representing the current date
      */
     public Date() {
         Calendar calendar = Calendar.getInstance();
@@ -40,7 +45,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Checks if the current date instance represents a valid calendar date
+     * @return true if the date is valid, false if not
      */
     public boolean isValid() {
         // Months with 31 days
@@ -61,7 +67,9 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Determines if the given year is a leap year
+     * @param year The year to check
+     * @return true if the year is a leap year, false if not
      */
     private boolean isLeapYear(int year) {
         if (year % Constants.QUADRENNIAL == 0) {
@@ -74,7 +82,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * checks if the date represents someone under 18 years old
+     * @return true if the person is under 18, false if not
      */
     public boolean isUnder18() {
         Calendar todaysDate = Calendar.getInstance();
@@ -96,7 +105,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Checks if the date is today or in the future
+     * @return true if the date is today or in the future, false if not
      */
     public boolean isTodayOrFuture() {
         Calendar todaysDate = Calendar.getInstance();
@@ -117,7 +127,9 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Compares this Date object with another Date object
+     * @param other The Date object to compare to
+     * @return A -1 if this date is earlier, 0 if equal, a 1 if later.
      */
     @Override
     public int compareTo (Date other){
@@ -129,7 +141,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Returns a string representation of the Date object in MM/DD/YYYY format.
+     * @return a string representing the date.
      */
     @Override
     public String toString() {
@@ -137,7 +150,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     *
+     * Returns a string of the Date object in MM/DD/YYYY format
+     * @return A formatted string representing the date
      */
     @Override
     public boolean equals (Object obj){
@@ -149,13 +163,10 @@ public class Date implements Comparable <Date>{
             return this.year == other.year && this.month == other.month && this.day == other.day;
     }
 
-    /*
-    O  checking piscataway  Damon Doe 11/19/2012 400
-    O  savings  princeton   Zach Austin 9/19/2026 600
-    O  moneymarket  edison   August Doe 13/21/2003 1300
-    O  checking  warren   Emily Smith 9/40/2002 600
-    */
-
+    /**
+     * Main method for testing the Date class.
+     * @param args
+     */
     public static void main(String[] args) {
 
         Date testDate1 = new Date ("11/19/2012");
@@ -176,7 +187,6 @@ public class Date implements Comparable <Date>{
         System.out.println(testDate7.isValid());
         System.out.println(testDate8.isValid());
     }
-
 
 }//end class
 
