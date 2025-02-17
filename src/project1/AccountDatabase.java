@@ -162,14 +162,14 @@ public class AccountDatabase {
     }
 
     /**
-     *
+     * Prints the Archived accounts
      */
     public void printArchive() {
         archive.print();
     }
 
     /**
-     * displays the list of accounts in the database, ordered by the branch
+     * Displays the list of accounts in the database, ordered by the branch
      * locations first, by county and then by the city name
      */
     public void printByBranch() {
@@ -204,7 +204,7 @@ public class AccountDatabase {
     }
 
     /**
-     * display the list of accounts ordered by the account holder’s profile, last name, first name, date
+     * Display the list of accounts ordered by the account holder’s profile, last name, first name, date
      * of birth, and then by the account number.
      */
     public void printByHolder() {
@@ -241,9 +241,9 @@ public class AccountDatabase {
     }
 
     /**
-     *
+     * Accounts ordered by account type, then by account number.
      */
-    public void printByType() {//ordered by account type, then by account number
+    public void printByType() {
         System.out.println("Accounts Sorted by Type:");
         if (size == 0) {
             System.out.println("Database is empty.");
@@ -275,19 +275,16 @@ public class AccountDatabase {
     }
 
     /**
+     * Removes an account from the database and moves it to the archive
      *
+     * @param account The account to remove
      */
-    public void remove(Account account){ //replace it with the last item, close account and move it to archive 
+    public void remove(Account account){
         archive.add(account);
         int index = find(account);
-//        if (index == Constants.NOT_FOUND) {
-//            System.out.println("Remove unsuccessful. Account does not exists.");
-//            return;
-//        }
         accounts[index] = accounts[size - 1];
         accounts[size - 1] = null;
         size --;
-//        System.out.println("Remove successful. Account is in the archive. Balance set to 0.");
     }
 
 }//end class
