@@ -247,13 +247,12 @@ public class TransactionManager {
             Date date = new Date(tokens[3]);
             for (int j = 0; j < 3; j++){
                 for (int i = 0; i < size - 1; i++){
-                    if (arr[i].getHolder().getfname().equals(tokens[1]) && arr[i].getHolder().getlname().equals(tokens[2]) && arr[i].getHolder().getDate().equals(date)){
+                    if (arr[i].getHolder().getfname().equalsIgnoreCase(tokens[1]) && arr[i].getHolder().getlname().equalsIgnoreCase(tokens[2]) && arr[i].getHolder().getDate().equals(date)){
                         Account account = arr[i];
                         name = arr[i].getHolder().toString();
                         database.remove(account);
                         size--;
                         deleted = true;
-
                     }
                 }
             }
