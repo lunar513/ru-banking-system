@@ -100,7 +100,7 @@ public class Account implements Comparable<Account> {
      */
     @Override
     public String toString() {
-        return "project1.Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance + "] project1.Branch["+ branch.name() + "]";
+        return "Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance + "] Branch["+ branch.name() + "]";
     }
 
     /**
@@ -221,8 +221,6 @@ public class Account implements Comparable<Account> {
         if (type.equals(AccountType.MONEYMARKET) && deposit < 2000){
             return "Minimum of $2,000 to open a Money Market account.";
         }
-        //abc
-        //other
         return "valid deposit";
     }
 

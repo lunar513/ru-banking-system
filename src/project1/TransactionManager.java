@@ -110,44 +110,95 @@ public class TransactionManager {
      *
      */
     public void withdraw(String[] tokens) {
-        double amount = Double.parseDouble(tokens[2]);
         Account[] arr = database.getAccounts();
-        
-        // W 200021755 100
+        String stringAmount = tokens[2];
         String stringNumber = tokens[1];
-        String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());         
+        String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());
 
-        for (int i = 0; i < arr.length - 1; i++) {
+        boolean exists = false;
+        for(int i = 0; i < database.getSize() - 1; i++){
+            if (arr[i].getAccountNumber().toString().equals(stringNumber)){
+                exists = true;
+            }
+        }
+
+        if (exists == false){
+            System.out.println(stringNumber + " does not exist");
+            return;
+        }
+
+        try{
+            double amount = Double.parseDouble(stringAmount);
+        } catch (NumberFormatException e) {
+            System.out.println("For input string: \"" + stringAmount + "\" - not a valid amount.");
+            return;
+        }
+
+        double withdrawAmount = Double.parseDouble(stringAmount);
+        if (withdrawAmount <= 0 ){
+            System.out.println(withdrawAmount + " withdrawal amount cannot be 0 or negative.");
+            return;
+        }
+
+        for (int i = 0; i < database.getSize() - 1; i++) {
             if (arr[i].getAccountNumber().get4Number().equals(fourDigitNumber)) {
                 AccountNumber accNumber = arr[i].getAccountNumber();
-                database.withdraw(accNumber, amount);
+
+                if (arr[i].getBalance() >= withdrawAmount) {
+                    if (arr[i].getType().equals(AccountType.MONEYMARKET)) {
+                        double currentBalance = arr[i].getBalance();
+                        double possibleNewBalance = currentBalance - withdrawAmount;
+                        if (possibleNewBalance < 2000) {
+                            System.out.print(stringNumber + " is downgraded to SAVINGS - ");
+                            arr[i].setType(AccountType.SAVINGS);
+                            arr[i].getAccountNumber().setType(AccountType.SAVINGS);
+                        }
+                    }
+                } else {
+                    System.out.println(stringNumber + " - insufficient funds.");
+                    return;
+                }
+                database.withdraw(accNumber, withdrawAmount);
+                System.out.println("$" + withdrawAmount + " withdrawn from " + stringNumber);
                 return;
             }
         }
 
-        System.out.print("Withdraw Unsuccesful. project1.Account not found.");
     }
 
     /**
      *
      */
     public void deposit(String[] tokens) {
-        double amount = Double.parseDouble(tokens[2]);
+
         Account[] arr = database.getAccounts();
-        
-        // W 200021755 100
+        String stringAmount = tokens[2];
+
+        try{
+            double amount = Double.parseDouble(stringAmount);
+        } catch (NumberFormatException e) {
+            System.out.println("For input string: \"" + stringAmount + "\" - not a valid amount.");
+            return;
+        }
+
+        double deposit = Double.parseDouble(stringAmount);
+        if (deposit <= 0 ){
+            System.out.println(deposit + " - deposit amount cannot be 0 or negative.");
+            return;
+        }
         String stringNumber = tokens[1];
         String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());         
 
-        for (int i = 0; i < arr.length - 1; i++) {
+        for (int i = 0; i < database.getSize() - 1; i++) {
             if (arr[i].getAccountNumber().get4Number().equals(fourDigitNumber)) {
                 AccountNumber accNumber = arr[i].getAccountNumber();
-                database.deposit(accNumber, amount);
+                database.deposit(accNumber, deposit);
+                System.out.println("$" + deposit + " deposited to " + stringNumber);
                 return;
             }
         }
 
-        System.out.print("Deposit Unsuccesful. project1.Account not found.");
+        System.out.println(stringNumber + " does not exist");
     }
 
     /**
@@ -162,28 +213,38 @@ public class TransactionManager {
         if (commandIsNumber) { // C 12345789
 
             String stringNumber = tokens[1];
-            String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());         
+            String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());
 
             for (int i = 0; i < size; i++) {
                 if (arr[i].getAccountNumber().get4Number().equals(fourDigitNumber)) {
                     Account account = arr[i];
                     database.remove(account);
+                    System.out.println(stringNumber + " is closed and moved to archive; balance set to 0.");
                     return;
                 }
             }
 
-            System.out.println("project1.Account does not exist. Can not be closed.");
+            System.out.println(stringNumber + " account does not exist.");
 
         } else { // C Kate Lindsey 8/31/2001
+            boolean deleted = false;
+            String name = "";
             Date date = new Date(tokens[3]);
             for (int j = 0; j < 3; j++){
-                for(int i = 0; i < size; i++){
+                for(int i = 0; i < size - 1; i++){
                     if (arr[i].getHolder().getfname().equals(tokens[1]) && arr[i].getHolder().getlname().equals(tokens[2]) && arr[i].getHolder().getDate().equals(date)){
                         Account account = arr[i];
                         database.remove(account);
                         size--;
+                        deleted = true;
+                        name = arr[i].getHolder().toString();
                     }
                 }
+            }
+            if (deleted == true){
+                System.out.println("All accounts for " + name + " are closed and moved to archive; balance set to 0.");
+            }else{
+                System.out.println(name + " does not have any accounts in the database.");
             }
         }
 

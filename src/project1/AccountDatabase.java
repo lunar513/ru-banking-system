@@ -30,6 +30,7 @@ public class AccountDatabase {
         return Constants.NOT_FOUND; 
     }
 
+
     /**
      *
      */
@@ -80,16 +81,11 @@ public class AccountDatabase {
     /**
      *
      */
-    public void add(Account account){ // adds account to database 
-//        if (profileAndTypeExists(account.getHolder(), account.getType())) {
-//            System.out.println("Account already exists in database.");
-//            return;
-//        }
+    public void add(Account account){ // adds account to database
         if (size == accounts.length) {
             grow(); // double the array size if full
         }
         accounts[size++] = account;
-        // System.out.println(account.getType() + " account " + account.getAccountNumber() + " has been opened");
     }
 
     /**
@@ -98,30 +94,13 @@ public class AccountDatabase {
     public boolean withdraw(AccountNumber number, double amount) {
         
         for (int i = 0; i < size; i++) {
-                        
+
             if (accounts[i].getAccountNumber().equals(number)) {
-                if (accounts[i].getBalance() >= amount) {
-                    if (accounts[i].getType().equals(AccountType.MONEYMARKET)) {
-                        double currentBalance = accounts[i].getBalance();
-                        double possibleNewBalance = currentBalance - amount;
-                        if (possibleNewBalance < 2000) {
-                            accounts[i].setType(AccountType.SAVINGS);
-                            accounts[i].getAccountNumber().setType(AccountType.SAVINGS);
-                        }
-                    }
-                    accounts[i].withdraw(amount);
-                    System.out.println("Withdrawal successful.");
-                    return true;
-                } else {
-                    System.out.println("Unable to withdraw. Insufficient funds.");
-                    return false;
-                }
+                accounts[i].withdraw(amount);
+                return true;
             }
         }
-        
-        System.out.println("Unable to withdraw. Account not found.");
         return false;
-
     }
 
     /**
@@ -132,7 +111,6 @@ public class AccountDatabase {
         for (int i = 0; i < size; i++) {
             if (accounts[i].getAccountNumber().equals(number)) {
                 accounts[i].deposit(amount);
-                System.out.println("Deposit successful.");
             }
         }
     }
@@ -274,14 +252,14 @@ public class AccountDatabase {
     public void remove(Account account){ //replace it with the last item, close account and move it to archive 
         archive.add(account);
         int index = find(account);
-        if (index == Constants.NOT_FOUND) {
-            System.out.println("Remove unsuccessful. project1.Account does not exists.");
-            return;
-        }
+//        if (index == Constants.NOT_FOUND) {
+//            System.out.println("Remove unsuccessful. Account does not exists.");
+//            return;
+//        }
         accounts[index] = accounts[size - 1];
         accounts[size - 1] = null;
         size --;
-        System.out.println("Remove successful. project1.Account is in the archive.");
+//        System.out.println("Remove successful. Account is in the archive. Balance set to 0.");
     }
 
 }//end class
