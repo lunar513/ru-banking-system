@@ -5,9 +5,9 @@ non-numeric data token (need to check for invalid inputs and say for ex. "Unsucc
 
  
 *** More info about these two bullets in #12 on pdf:
-- Profile: You MUST include a testbed main() in this class or lose 8 points. You CAN use System.out in the
+- project1.Profile: You MUST include a testbed main() in this class or lose 8 points. You CAN use System.out in the
 testbed main() to display the test results.
-- Date: You MUST include a testbed main() in this class or lose 12 points.
+- project1.Date: You MUST include a testbed main() in this class or lose 12 points.
 
 *** move all system.out.prints() in transaction manager (can NOT be in any other classes)
 exception^: You CAN use System.out statements ONLY in the print() methods listed here:

@@ -1,4 +1,6 @@
-/** 
+package project1;
+
+/**
  * Defines a set of constants. 
  * @author Christian Espinal, Joelany Morales
  */

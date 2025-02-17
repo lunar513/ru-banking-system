@@ -1,5 +1,7 @@
+package project1;
+
 public class AccountDatabase {
-    private Account [] accounts;
+    private Account[] accounts;
     private int size;
     private Archive archive;
 
@@ -54,7 +56,7 @@ public class AccountDatabase {
 
     public void add(Account account){ // adds account to database 
         if (profileAndTypeExists(account.getHolder(), account.getType())) {
-            System.out.println("Account already exists in database.");
+            System.out.println("project1.Account already exists in database.");
             return;
         }
         if (size == accounts.length) {
@@ -89,7 +91,7 @@ public class AccountDatabase {
             }
         }
         
-        System.out.println("Unable to withdraw. Account not found.");
+        System.out.println("Unable to withdraw. project1.Account not found.");
         return false;
 
     }
@@ -106,7 +108,7 @@ public class AccountDatabase {
 
     public String printDatabaseInOrderStored() {
         if (size == 0) {
-            return "Account database is empty!";
+            return "project1.Account database is empty!";
         }
         
         String s = "\n*List of accounts in the account database. \n";
@@ -128,7 +130,7 @@ public class AccountDatabase {
      * locations first, by county and then by the city name
      */
     public void printByBranch() {// first by county and then by the city name.
-        System.out.println("Accounts Sorted by Branch:");
+
         if (size == 0) {
             System.out.println("Database is empty.");
             return;
@@ -230,13 +232,13 @@ public class AccountDatabase {
         archive.add(account);
         int index = find(account);
         if (index == Constants.NOT_FOUND) {
-            System.out.println("Remove unsuccessful. Account does not exists.");
+            System.out.println("Remove unsuccessful. project1.Account does not exists.");
             return;
         }
         accounts[index] = accounts[size - 1];
         accounts[size - 1] = null;
         size --;
-        System.out.println("Remove successful. Account is in the archive.");
+        System.out.println("Remove successful. project1.Account is in the archive.");
     }
 
 }

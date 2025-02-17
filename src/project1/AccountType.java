@@ -1,5 +1,7 @@
+package project1;
+
 /**
- * Defines an AccountType enum that represents the type of bank account. 
+ * Defines an project1.AccountType enum that represents the type of bank account.
  * Can be a checkings, savings, or moneymarket. Each with a unique code identifier. 
  * @author Christian Espinal, Joelany Morales
  */

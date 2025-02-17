@@ -1,5 +1,7 @@
+package project1;
+
 /**
- * Defines a Branch enum that represents different branch locations. 
+ * Defines a project1.Branch enum that represents different branch locations.
  * Each has a unique branch code, county, and ZIP code
  * @author Christian Espinal, Joelany Morales
  */
@@ -16,7 +18,7 @@ public enum Branch {
     private final String county;
 
     /**
-    * Constructs a Branch enum instance using a given branch code, county, and zip code.
+    * Constructs a project1.Branch enum instance using a given branch code, county, and zip code.
     * @param branchCode The branch code.
     * @param county The county where the branch is located.
     * @param zip The zip code of the branch.
@@ -52,12 +54,12 @@ public enum Branch {
     }
     
     /**
-     * A String representation of the Branch enum. 
+     * A String representation of the project1.Branch enum.
      * @return A formatted String of the branch information. 
      */
     @Override
     public String toString() {
-        return "Branch: " + this.name() + " + Code: " + this.branchCode +  " + County: " + this.county +
+        return "project1.Branch: " + this.name() + " + Code: " + this.branchCode +  " + County: " + this.county +
                 " + Zip: " + this.zip;
     }
 

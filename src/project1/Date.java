@@ -1,3 +1,5 @@
+package project1;
+
 import java.util.Calendar;
 
 public class Date implements Comparable <Date>{
@@ -16,7 +18,6 @@ public class Date implements Comparable <Date>{
         this.month = Integer.parseInt(splitDate[0]);
         this.day = Integer.parseInt(splitDate[1]);
         this.year = Integer.parseInt(splitDate[2]);
-
     }
 
     public Date() {
@@ -25,7 +26,6 @@ public class Date implements Comparable <Date>{
         this.month = calendar.get(Calendar.MONTH);
         this.day = calendar.get(Calendar.DATE);
     }
-
 
     public boolean isValid() {
         // Months with 31 days
@@ -42,7 +42,6 @@ public class Date implements Comparable <Date>{
         }
 
         // Check if the day is within valid range
-
         return day >= 1 && day <= daysInMonth[month];
     }
 
@@ -118,5 +117,6 @@ public class Date implements Comparable <Date>{
             return this.year == other.year && this.month == other.month && this.day == other.day;
     }
 
-
 }//end class
+
+

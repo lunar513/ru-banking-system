@@ -1,3 +1,5 @@
+package project1;
+
 /**
  * Represents a bank account with an account number, account holder, balance, branch, and account type.
  * @author Christian Espinal, Joelany Morales
@@ -10,12 +12,12 @@ public class Account implements Comparable<Account> {
     private AccountType type;
 
     /**
-     * Default constructor for Account object.
+     * Default constructor for project1.Account object.
      */
     public Account () {}
 
     /** 
-     * Constructs an Account with a type, branch, holder, and balance.
+     * Constructs an project1.Account with a type, branch, holder, and balance.
      * Initializes the account number based on the branch and type.
      * @param type The type of account.
      * @param branch The branch where the account is held.
@@ -31,7 +33,7 @@ public class Account implements Comparable<Account> {
     }
 
     /**
-     * Constructs an Account with a branch
+     * Constructs an project1.Account with a branch
      * @param branch The branch where the account is held.
      */
     public Account(Branch branch) { this.branch = branch; }
@@ -98,7 +100,7 @@ public class Account implements Comparable<Account> {
      */
     @Override
     public String toString() {
-        return "Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance + "] Branch["+ branch.name() + "]";
+        return "project1.Account#[" + number + "] Holder["+ holder +  "] Balance[$" + balance + "] project1.Branch["+ branch.name() + "]";
     }
 
     /**

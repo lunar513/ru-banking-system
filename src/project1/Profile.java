@@ -1,3 +1,5 @@
+package project1;
+
 public class Profile implements Comparable <Profile> {
 
     private String fname;

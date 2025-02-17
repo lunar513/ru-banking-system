@@ -1,3 +1,5 @@
+package project1;
+
 import java.util.Scanner;
 
 public class TransactionManager {
@@ -8,7 +10,7 @@ public class TransactionManager {
     public static void main(String[] args) { }
 
     public void run() {
-        System.out.println("TransactionManager is running."); 
+        System.out.println("project1.TransactionManager is running.");
         while (true) {
             String commandLine = input.nextLine().trim();
             if (commandLine.isEmpty())
@@ -105,7 +107,7 @@ public class TransactionManager {
             }
         }
 
-        System.out.print("Withdraw Unsuccesful. Account not found.");
+        System.out.print("Withdraw Unsuccesful. project1.Account not found.");
     }
 
     public void deposit(String[] tokens) {
@@ -124,7 +126,7 @@ public class TransactionManager {
             }
         }
 
-        System.out.print("Deposit Unsuccesful. Account not found.");
+        System.out.print("Deposit Unsuccesful. project1.Account not found.");
     }
 
     public void remove(String[] tokens) { 
@@ -146,7 +148,7 @@ public class TransactionManager {
                 }
             }
 
-            System.out.println("Account does not exist. Can not be closed.");
+            System.out.println("project1.Account does not exist. Can not be closed.");
 
         } else { // C Kate Lindsey 8/31/2001
             Date date = new Date(tokens[3]);
