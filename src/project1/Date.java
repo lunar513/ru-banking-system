@@ -173,13 +173,13 @@ public class Date implements Comparable <Date>{
      * @param args
      */
     public static void main(String[] args) {
-        Date testDate1 = new Date ("11/19/2012"); //valid
-        Date testDate2 = new Date ("9/19/2026"); //valid
 
+        Date testDate1 = new Date ("12/9/1800");  //invalid year before 1900
+        Date testDate2 = new Date ("2/29/2023");  //not leap year
         Date testDate3 = new Date ("13/21/2003"); //invalid month
-        Date testDate4 = new Date ("9/48/2002");  //invalid day
-        Date testDate5 = new Date ("-10/9/2004"); //invalid month
-        Date testDate6 = new Date ("2/29/2023");  //not leap year
+        Date testDate4 = new Date ("2/29/2015");  //invalid birth year
+        Date testDate5 = new Date ("11/19/2003"); //valid
+        Date testDate6 = new Date ("5/29/1986"); //valid
 
         System.out.println(testDate1.isValid());
         System.out.println(testDate2.isValid());
@@ -187,6 +187,7 @@ public class Date implements Comparable <Date>{
         System.out.println(testDate4.isValid());
         System.out.println(testDate5.isValid());
         System.out.println(testDate6.isValid());
+
     }
     //4 invalid 2 valid
 
