@@ -7,7 +7,7 @@ package project1;
  */
 public class Archive {
 
-    private AccountNode first; //the head node of the linked list
+    private AccountNode first; //the head node of the linked list.
 
     /**
      * Represents a node in the linked list that stores an Account.
@@ -18,7 +18,7 @@ public class Archive {
 
         /**
          * Constructs an AccountNode with the given account.
-         * @param account the account to be stored in this node
+         * @param account the account to be stored in this node.
          */
         public AccountNode(Account account) {
             this.account = account;
@@ -27,7 +27,7 @@ public class Archive {
 
         /**
          *Returns the account stored in this node.
-         *@return the account stored in this node
+         *@return the account stored in this node.
          */
         public Account getAccount() {
             return this.account;
@@ -35,9 +35,9 @@ public class Archive {
     }//end class
 
     /**
-     *@param account the account to be added to the archive
+     *@param account the account to be added to the archive.
      */
-    public void add(Account account) { //add to front of linked list
+    public void add(Account account) { //add to front of linked list.
 
         AccountNode newAccount = new AccountNode(account);
         newAccount.next = first;

@@ -1,7 +1,7 @@
 package project1;
 
 /**
- * Represents a bank account database
+ * Represents a bank account database.
  *
  */
 public class AccountDatabase {
@@ -10,7 +10,7 @@ public class AccountDatabase {
     private Archive archive;
 
     /**
-     * Builds an AccountDatabase size 4
+     * Builds an AccountDatabase size 4.
      */
     public AccountDatabase() {
         this.accounts = new Account[4];
@@ -19,9 +19,9 @@ public class AccountDatabase {
     }
 
     /**
-     * Finds the index of the given account in the database
-     * @param account The account to find
-     * @return The index of the account if found
+     * Finds the index of the given account in the database.
+     * @param account The account to find.
+     * @return The index of the account if found.
      */
     private int find(Account account){
         for (int i = 0; i < size; i++) {
@@ -32,25 +32,8 @@ public class AccountDatabase {
         return Constants.NOT_FOUND; 
     }
 
-
     /**
-     * Gets the number of accounts currently in the database
-     * @return Size of the database
-     */
-    public int getSize(){
-        return size;
-    }
-
-    /**
-     * Retrieves the list of accounts in the database
-     * @return Array of accounts
-     */
-    public Account[] getAccounts(){
-        return accounts;
-    }
-
-    /**
-     * Doubles the capacity of the account array when full
+     * Doubles the capacity of the account array when full.
      */
     private void grow(){
         int newSize = accounts.length * 2;  // Double the size
@@ -62,23 +45,39 @@ public class AccountDatabase {
         accounts = newAccounts;
     }
 
+
     /**
-     *Checks if the database contains a given account
-     * @param account The account to check
-     * @return True if the account exists
+     * Gets the number of accounts currently in the database.
+     * @return Size of the database.
+     */
+    public int getSize(){
+        return size;
+    }
+
+    /**
+     * Retrieves the list of accounts in the database.
+     * @return Array of accounts.
+     */
+    public Account[] getAccounts(){
+        return accounts;
+    }
+    /**
+     *Checks if the database contains a given account.
+     * @param account The account to check.
+     * @return True if the account exists.
      */
     public boolean contains(Account account){
         return find(account) != Constants.NOT_FOUND;
     }
 
     /**
-     * Checks if an account with the specified profile and account type exists
-     * @param profile The profile to search for
-     * @param type The account type to search for
-     * @return True if an account with the given profile and type exists
+     * Checks if an account with the specified profile and account type exists.
+     * @param profile The profile to search for.
+     * @param type The account type to search for.
+     * @return True if an account with the given profile and type exists.
      */
     public boolean profileAndTypeExists (Profile profile, AccountType type){
-        
+
         for (int i = 0; i < size; i++) {
             if (accounts[i].getHolder().equals(profile) && accounts[i].getType() == type) {
                 return true;
@@ -88,10 +87,10 @@ public class AccountDatabase {
     }
 
     /**
-     * Adds an account to the database
-     * @param account The account to be added
+     * Adds an account to the database.
+     * @param account The account to be added.
      */
-    public void add(Account account){ // adds account to database
+    public void add(Account account){
         if (size == accounts.length) {
             grow(); // double the array size if full
         }
@@ -99,10 +98,10 @@ public class AccountDatabase {
     }
 
     /**
-     * Withdraws a specific amount from an account with the given account number
-     * @param number The account number
-     * @param amount The amount to withdraw
-     * @return True if the withdrawal is successful
+     * Withdraws a specific amount from an account with the given account number.
+     * @param number The account number.
+     * @param amount The amount to withdraw.
+     * @return True if the withdrawal is successful.
      */
     public boolean withdraw(AccountNumber number, double amount) {
         
@@ -117,9 +116,9 @@ public class AccountDatabase {
     }
 
     /**
-     * Deposits a specified amount into an account with the given account number
-     * @param number The account number
-     * @param amount The amount to deposit
+     * Deposits a specified amount into an account with the given account number.
+     * @param number The account number.
+     * @param amount The amount to deposit.
      */
     public void deposit(AccountNumber number, double amount) {
         
@@ -131,8 +130,8 @@ public class AccountDatabase {
     }
 
     /**
-     * Prints the accounts in the order they were stored
-     * @return A string of all accounts in order
+     * Prints the accounts in the order they were stored.
+     * @return A string of all accounts in order.
      */
     public String printDatabaseInOrderStored() {
         if (size == 0) {
@@ -146,19 +145,18 @@ public class AccountDatabase {
         }
         s += "*end of list.\n";
         return s;
-
     }
 
     /**
-     * Prints the Archived accounts
+     * Prints the Archived accounts.
      */
     public void printArchive() {
         archive.print();
     }
 
     /**
-     * Displays the list of accounts in the database, ordered by the branch
-     * locations first, by county and then by the city name
+     * Displays the list of accounts in the database, ordered by the branch.
+     * locations first, by county and then by the city name.
      */
     public void printByBranch() {
 
@@ -222,7 +220,6 @@ public class AccountDatabase {
             accounts[i] = accounts[minIndex];
             accounts[minIndex] = temp;
         }
-
         for (int i = 0; i < size; i++) {
             System.out.println(accounts[i]);
         }
@@ -237,7 +234,6 @@ public class AccountDatabase {
             System.out.println("Database is empty.");
             return;
         }
-
         for (int i = 0; i < size - 1; i++) {
             int minIndex = i;
             for (int j = i + 1; j < size; j++) {
@@ -263,8 +259,8 @@ public class AccountDatabase {
     }
 
     /**
-     * Removes an account from the database and moves it to the archive
-     * @param account The account to remove
+     * Removes an account from the database and moves it to the archive.
+     * @param account The account to remove.
      */
     public void remove(Account account){
         archive.add(account);
