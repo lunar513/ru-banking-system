@@ -2,9 +2,9 @@ package project1;
 import java.util.Calendar;
 
 /**
- * Represents a Date with day, month, and year
- * Implements Comparable for date comparison
- * @author Christian Espinal, Joelany Morales
+ * Represents a Date with day, month, and year.
+ * Implements Comparable for date comparison.
+ * @author Christian Espinal, Joelany Morales.
  */
 public class Date implements Comparable <Date>{
     private int year;
@@ -12,10 +12,10 @@ public class Date implements Comparable <Date>{
     private int day;
 
     /**
-     * Constructs a Date object with the given day, month, and year
-     * @param day   The day of the month
-     * @param month The month
-     * @param year  The year
+     * Constructs a Date object with the given day, month, and year.
+     * @param day   The day of the month.
+     * @param month The month.
+     * @param year  The year.
      */
     public Date (int day, int month, int year){
         this.day = day;
@@ -24,8 +24,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * makes a Date object from a string in the format "MM/DD/YYYY"
-     * @param date a string representing the date in "MM/DD/YYYY" format
+     * makes a Date object from a string in the format "MM/DD/YYYY".
+     * @param date a string representing the date in "MM/DD/YYYY" format.
      */
     public Date (String date) {
         String[] splitDate = date.split("/");
@@ -35,7 +35,7 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * Constructs a Date object representing the current date
+     * Constructs a Date object representing the current date.
      */
     public Date() {
         Calendar calendar = Calendar.getInstance();
@@ -45,31 +45,31 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * Checks if the current date instance represents a valid calendar date
-     * @return true if the date is valid, false if not
+     * Checks if the current date instance represents a valid calendar date.
+     * @return true if the date is valid, false if not.
      */
     public boolean isValid() {
-        // Months with 31 days
+        // Months with 31 days.
         int[] daysInMonth = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-        // Check if the month is valid
+        // Check if the month is valid.
         if (month < 1 || month > 12) {
             return false;
         }
 
-        // Adjust for leap year in February
+        // Adjust for leap year in February.
         if (month == 2 && isLeapYear(year)) {
             daysInMonth[2] = 29;
         }
 
-        // Check if the day is within valid range
+        // Check if the day is within valid range.
         return day >= 1 && day <= daysInMonth[month];
     }
 
     /**
-     * Determines if the given year is a leap year
-     * @param year The year to check
-     * @return true if the year is a leap year, false if not
+     * Determines if the given year is a leap year.
+     * @param year The year to check.
+     * @return true if the year is a leap year, false if not.
      */
     private boolean isLeapYear(int year) {
         if (year % Constants.QUADRENNIAL == 0) {
@@ -82,8 +82,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * checks if the date represents someone under 18 years old
-     * @return true if the person is under 18, false if not
+     * checks if the date represents someone under 18 years old.
+     * @return true if the person is under 18, false if not.
      */
     public boolean isUnder18() {
         Calendar todaysDate = Calendar.getInstance();
@@ -105,8 +105,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * Checks if the date is today or in the future
-     * @return true if the date is today or in the future, false if not
+     * Checks if the date is today or in the future.
+     * @return true if the date is today or in the future, false if not.
      */
     public boolean isTodayOrFuture() {
         Calendar todaysDate = Calendar.getInstance();
@@ -127,8 +127,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * Compares this Date object with another Date object
-     * @param other The Date object to compare to
+     * Compares this Date object with another Date object.
+     * @param other The Date object to compare to.
      * @return A -1 if this date is earlier, 0 if equal, a 1 if later.
      */
     @Override
@@ -150,8 +150,8 @@ public class Date implements Comparable <Date>{
     }
 
     /**
-     * Returns a string of the Date object in MM/DD/YYYY format
-     * @return A formatted string representing the date
+     * Returns a string of the Date object in MM/DD/YYYY format.
+     * @return A formatted string representing the date.
      */
     @Override
     public boolean equals (Object obj){
@@ -168,7 +168,6 @@ public class Date implements Comparable <Date>{
      * @param args
      */
     public static void main(String[] args) {
-
         Date testDate1 = new Date ("11/19/2012"); //valid
         Date testDate2 = new Date ("9/19/2026"); //valid
 
