@@ -18,6 +18,7 @@ public class Date implements Comparable <Date>{
      * @param year  The year.
      */
     public Date (int day, int month, int year){
+
         this.day = day;
         this.month = month;
         this.year = year;
@@ -38,12 +39,10 @@ public class Date implements Comparable <Date>{
      * Constructs a Date object representing the current date.
      */
     public Date() {
-        Calendar calendar = Calendar.getInstance();
-        this.year = calendar.get(Calendar.YEAR);
-        this.month = calendar.get(Calendar.MONTH);
-        this.day = calendar.get(Calendar.DATE);
-        isValid();
-
+            Calendar calendar = Calendar.getInstance();
+            this.year = calendar.get(Calendar.YEAR);
+            this.month = calendar.get(Calendar.MONTH);
+            this.day = calendar.get(Calendar.DATE);
     }
 
     /**
