@@ -74,7 +74,7 @@ public class Profile implements Comparable <Profile> {
     /**
      * Compares this profile with another profile based on last name
      * @param other The profile to compare with
-     * @return A -1,0, or  1
+     * @return A negative number ,0, or a positive number
      */
     @Override
     public int compareTo (Profile other){
