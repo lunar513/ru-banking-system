@@ -41,7 +41,7 @@ public class TransactionManager {
     /**
      * Processes a given command based on user input and executes the corresponding operation.
      * @param command The command entered by the user.
-     * @param tokens
+     * @param tokens user input.
      */
     public void processCommand(String command, String [] tokens){
         switch (command){
@@ -174,7 +174,7 @@ public class TransactionManager {
 
     /**
      * Processes a deposit transaction for an account
-     * @param tokens
+     * @param tokens user input.
      */
     public void deposit(String[] tokens) {
 
@@ -210,7 +210,7 @@ public class TransactionManager {
 
     /**
      * Closes an account or all accounts associated with a user
-     * @param tokens
+     * @param tokens user input.
      */
     public void remove(String[] tokens) {
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
