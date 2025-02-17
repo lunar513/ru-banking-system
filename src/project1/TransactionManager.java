@@ -212,17 +212,13 @@ public class TransactionManager {
      * Closes an account or all accounts associated with a user
      * @param tokens
      */
-    public void remove(String[] tokens) { 
-
+    public void remove(String[] tokens) {
         boolean commandIsNumber = Character.isDigit(tokens[1].charAt(0));
         Account[] arr = database.getAccounts();
         int size = database.getSize();
-
         if (commandIsNumber) { // C 12345789
-
             String stringNumber = tokens[1];
             String fourDigitNumber = stringNumber.substring(stringNumber.length() - 4, stringNumber.length());
-
             for (int i = 0; i < size; i++) {
                 if (arr[i].getAccountNumber().get4Number().equals(fourDigitNumber)) {
                     Account account = arr[i];
@@ -231,9 +227,7 @@ public class TransactionManager {
                     return;
                 }
             }
-
             System.out.println(stringNumber + " account does not exist.");
-
         } else { // C Kate Lindsey 8/31/2001
             String temp = tokens[1] + " " + tokens[2];
             boolean deleted = false;
@@ -241,7 +235,8 @@ public class TransactionManager {
             Date date = new Date(tokens[3]);
             for (int j = 0; j < 3; j++){
                 for (int i = 0; i < size - 1; i++){
-                    if (arr[i].getHolder().getfname().equalsIgnoreCase(tokens[1]) && arr[i].getHolder().getlname().equalsIgnoreCase(tokens[2]) && arr[i].getHolder().getDate().equals(date)){
+                    if (arr[i].getHolder().getfname().equalsIgnoreCase(tokens[1]) && arr[i].getHolder().getlname().equalsIgnoreCase(tokens[2])
+                            && arr[i].getHolder().getDate().equals(date)){
                         Account account = arr[i];
                         name = arr[i].getHolder().toString();
                         database.remove(account);
